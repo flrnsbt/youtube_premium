@@ -27,5 +27,7 @@ flutter:
   assets:
     - lib/config/js/adblock_script.js
     - lib/config/js/theme_change_script.js
+    - lib/config/js/youtube_back_button_script.js
+    - lib/config/js/youtube_scroll_position_script.js
     - lib/config/js/ios_remote_play_script.js
     - lib/config/js/android_remote_play_script.js
