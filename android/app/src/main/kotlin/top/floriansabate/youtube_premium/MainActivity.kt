@@ -1,4 +1,4 @@
-package com.example.youtube_premium
+package top.floriansabate.youtube_premium
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,5 +1,5 @@
 name: youtube_premium
-description: "A new Flutter project."
+description: "A Flutter client for YouTube's mobile website."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -9,18 +9,13 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
+  app_links: ^7.2.2
+  audio_session: ^0.2.4
   flutter:
     sdk: flutter
   flutter_inappwebview: ^6.1.5
-  go_router: ^18.1.1
+  material_ui: ^1.11.1
   url_launcher: ^6.3.1
-  just_audio: ^0.9.42
-  audio_session: ^0.1.21
-  flutter_background_service: ^5.1.0
-  flutter_background_service_android: ^6.3.0
-  shared_preferences: ^2.3.3
-  permission_handler: ^11.3.1
-  app_links: ^6.3.2
 
 dev_dependencies:
   flutter_lints: ^6.0.0
@@ -29,3 +24,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - lib/config/js/adblock_script.js
+    - lib/config/js/theme_change_script.js
+    - lib/config/js/ios_remote_play_script.js
+    - lib/config/js/android_remote_play_script.js
