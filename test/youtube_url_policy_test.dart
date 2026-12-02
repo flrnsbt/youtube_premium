@@ -22,6 +22,18 @@ void main() {
       );
       expect(
         YoutubeUrlPolicy.isAllowedInWebView(
+          Uri.parse('https://accounts.google.fr'),
+        ),
+        isTrue,
+      );
+      expect(
+        YoutubeUrlPolicy.isAllowedInWebView(
+          Uri.parse('https://consent.google.co.uk'),
+        ),
+        isTrue,
+      );
+      expect(
+        YoutubeUrlPolicy.isAllowedInWebView(
           Uri.parse('https://www.google.com'),
         ),
         isFalse,
@@ -38,10 +50,28 @@ void main() {
       );
     });
 
-    test('rejects spoofed domains and non-web schemes', () {
+    test('rejects spoofed domains, userinfo, and non-web schemes', () {
       expect(
         YoutubeUrlPolicy.isAllowedInWebView(
           Uri.parse('https://youtube.com.attacker.example'),
+        ),
+        isFalse,
+      );
+      expect(
+        YoutubeUrlPolicy.isAllowedInWebView(
+          Uri.parse('https://accounts.google.attacker.com'),
+        ),
+        isFalse,
+      );
+      expect(
+        YoutubeUrlPolicy.isAllowedInWebView(
+          Uri.parse('https://consent.google.com.attacker.example'),
+        ),
+        isFalse,
+      );
+      expect(
+        YoutubeUrlPolicy.isAllowedInWebView(
+          Uri.parse('https://user@www.youtube.com'),
         ),
         isFalse,
       );

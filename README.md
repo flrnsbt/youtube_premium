@@ -15,11 +15,11 @@ A Flutter client for YouTube's mobile website built around `flutter_inappwebview
   - Hooks WebView lifecycle transitions (`inactive`, `hidden`/`paused`, `resumed`) and wraps the Media Session API on iOS to preserve playback and remote play/pause controls.
 - **Dynamic Theme Sync** ([theme_change_script.js](lib/config/js/theme_change_script.js), [youtube_theme_config.dart](lib/config/youtube_theme_config.dart))
   - Observes YouTube's active light/dark theme in the WebView and updates the Flutter Material 3 theme and system status bar styling to match.
-- **Contextual Navigation Overlay** ([youtube_navigation_state.dart](lib/config/youtube_navigation_state.dart), [youtube_back_button_script.js](lib/config/js/youtube_back_button_script.js), [youtube_scroll_position_script.js](lib/config/js/youtube_scroll_position_script.js))
-  - Hides YouTube's top-bar logo on non-home pages and displays floating **Back** and **Home** pill buttons on detail pages (`/watch`, `/shorts/...`, `/live/...`, `/clip/...`, `/channel/...`, `/@handle`, `/playlist`).
+- **Contextual Navigation Overlay** ([youtube_navigation_state.dart](lib/config/youtube_navigation_state.dart), [youtube_back_button_script.js](lib/config/js/youtube_back_button_script.js))
+  - Hides YouTube's top-bar logo on non-home pages, displays floating **Back** and **Home** pill buttons on detail pages (`/watch`, `/shorts/...`, `/live/...`, `/clip/...`, `/channel/...`, `/@handle`, `/playlist`), and supports Android system/gesture back navigation inside the WebView.
 - **Deep Linking & URL Policy** ([deep_link_handler.dart](lib/service/deep_link_handler.dart), [youtube_url_policy.dart](lib/config/youtube_url_policy.dart))
   - Supports `https://` links for `youtube.com`, `www.youtube.com`, `m.youtube.com`, and `youtu.be`, as well as the custom `youtubepremium://` scheme (e.g., `youtubepremium://watch?v=...`).
-  - Restricts top-level WebView navigation to YouTube domains (`youtube.com`, `youtube-nocookie.com`, `youtu.be`) and Google sign-in/consent hosts (`accounts.google.*`, `consent.google.*`).
+  - Restricts top-level WebView navigation to YouTube domains (`youtube.com`, `youtube-nocookie.com`, `youtu.be`) and Google sign-in/consent hosts (`accounts.google.*`, `consent.google.*`), opening other external links in the system browser.
 
 ## Project Structure
 
@@ -31,7 +31,6 @@ lib/
 │   ├── youtube_back_button_config.dart        # Top-bar logo hiding script loader
 │   ├── youtube_media_session_config.dart      # Platform-specific remote play config & lifecycle hooks
 │   ├── youtube_navigation_state.dart          # Route stack & floating Back/Home button visibility logic
-│   ├── youtube_scroll_position_config.dart    # Scroll position bridge config
 │   ├── youtube_theme_config.dart              # Theme sync bridge config
 │   ├── youtube_url_policy.dart                # WebView URL allowlist & deep-link normalizer
 │   └── js/                                    # Injected WebView JavaScript assets
@@ -72,7 +71,7 @@ test/
 2. **Run the app**:
 
    ```sh
-   # Android (defaults to emulator-5554 in Makefile)
+   # Android (optionally pass ANDROID_DEVICE_ID=<device-id>)
    make run-android
 
    # iOS (set IOS_DEVICE_ID to your target device/simulator ID)

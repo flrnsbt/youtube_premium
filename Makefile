@@ -56,9 +56,9 @@ env: ## Show resolved environment (ENV=$(ENV))
 	@echo "ENV=$(ENV)  file=$(ENV_FILE)"
 	@cat $(ENV_FILE) $(wildcard .env/.env.local) 2>/dev/null | grep -E '^[A-Za-z_]' || true
 
-
+ANDROID_DEVICE_ID ?= emulator-5554
 run-android: pub_get ## Run on Android device/emulator
-	$(FLUTTER) run -d emulator-5554 $(DART_DEFINES)
+	$(FLUTTER) run -d $(ANDROID_DEVICE_ID) $(DART_DEFINES)
 
 
 ANDROID_SPLIT_DEBUG_INFO_DIR=.build/android-debug-info/v$(APP_VERSION)-$(BUILD_NUM)
@@ -105,7 +105,7 @@ android-fingerprints: ## Generate SHA-1 and SHA-256 fingerprints for Firebase Ap
 	{ \
 		echo "# App signing fingerprints (SHA-1 & SHA-256) — LOCAL ONLY, do not commit"; \
 		echo "# Generated: $$(date -u +%Y-%m-%dT%H:%M:%SZ)"; \
-		echo "# Nostigo (android) → SHA certificate fingerprints"; \
+		echo "# YouTube Premium (android) → SHA certificate fingerprints"; \
 		echo; \
 		echo "## debug (android/app/debug.keystore)"; \
 		if [ -f android/app/debug.keystore ]; then \

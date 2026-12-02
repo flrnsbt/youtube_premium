@@ -7,8 +7,9 @@ class YoutubeUrlPolicy {
     'youtu.be',
   };
 
-  static const String _googleSignInSubDomain = 'accounts.google.';
-  static const String _googleConsentSubDomain = 'consent.google.';
+  static final RegExp _googleAuthHostPattern = RegExp(
+    r'^(accounts|consent)\.google\.(?:com|cat|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$',
+  );
 
   static const Set<String> _customLinkPaths = {
     'channel',
@@ -23,8 +24,7 @@ class YoutubeUrlPolicy {
     if (uri.userInfo.isNotEmpty) return false;
     final host = uri.host.toLowerCase();
     return _isDomainOrSubdomain(uri.host, _youtubeDomains) ||
-        host.startsWith(_googleSignInSubDomain) ||
-        host.startsWith(_googleConsentSubDomain);
+        _googleAuthHostPattern.hasMatch(host);
   }
 
   static Uri? normalizeDeepLink(Uri uri) {

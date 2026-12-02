@@ -13,17 +13,6 @@ void main() {
       expect(state.shouldShowHomeButton, isFalse);
     });
 
-    test('keeps Home hidden on the homepage regardless of scroll position', () {
-      final state = YoutubeNavigationState()
-        ..observeUrl(Uri.parse('https://www.youtube.com/'))
-        ..updateScrollPosition(false);
-
-      expect(state.shouldShowHomeButton, isFalse);
-
-      state.updateScrollPosition(true);
-      expect(state.shouldShowHomeButton, isFalse);
-    });
-
     test('shows only Back on the first video page after home', () {
       final state = YoutubeNavigationState()
         ..observeUrl(Uri.parse('https://www.youtube.com/'))

@@ -2,7 +2,6 @@ class YoutubeNavigationState {
   final List<Uri> _stack = [];
   Uri? _currentUrl;
   bool _canGoBack = false;
-  bool _isAtTop = true;
 
   bool get canGoBack => _canGoBack;
 
@@ -44,12 +43,6 @@ class YoutubeNavigationState {
   bool updateCanGoBack(bool canGoBack) {
     if (_canGoBack == canGoBack) return false;
     _canGoBack = canGoBack;
-    return true;
-  }
-
-  bool updateScrollPosition(bool isAtTop) {
-    if (_isAtTop == isAtTop) return false;
-    _isAtTop = isAtTop;
     return true;
   }
 

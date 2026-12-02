@@ -24,10 +24,9 @@ class YouTubeMediaSessionConfig {
     final file = switch (defaultTargetPlatform) {
       TargetPlatform.iOS => iosRemotePlayScriptFile,
       TargetPlatform.android => androidRemotePlayScriptFile,
-      _ => throw UnsupportedError(
-        'Unsupported platform: $defaultTargetPlatform',
-      ),
+      _ => null,
     };
+    if (file == null) return Future.value('');
     return rootBundle.loadString(file);
   }
 }
