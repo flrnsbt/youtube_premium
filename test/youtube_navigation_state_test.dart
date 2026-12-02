@@ -69,5 +69,48 @@ void main() {
       expect(state.shouldShowBackButton, isTrue);
       expect(state.shouldShowHomeButton, isFalse);
     });
+
+    test(
+      'hides navigation controls on settings and bottom navigation roots',
+      () {
+        for (final path in [
+          '/account',
+          '/feed/subscriptions',
+          '/feed/you',
+          '/feed/library',
+          '/shorts',
+          '/@',
+        ]) {
+          final state = YoutubeNavigationState()
+            ..observeUrl(Uri.parse('https://www.youtube.com/'))
+            ..observeUrl(Uri.parse('https://www.youtube.com/watch?v=abc'))
+            ..observeUrl(Uri.parse('https://www.youtube.com/watch?v=def'))
+            ..observeUrl(Uri.parse('https://www.youtube.com$path'))
+            ..updateCanGoBack(true);
+
+          expect(state.shouldShowBackButton, isFalse, reason: path);
+          expect(state.shouldShowHomeButton, isFalse, reason: path);
+        }
+      },
+    );
+
+    test('shows navigation controls on video and channel detail pages', () {
+      for (final url in [
+        'https://www.youtube.com/watch?v=abc',
+        'https://www.youtube.com/shorts/abc',
+        'https://www.youtube.com/channel/channel-id',
+        'https://www.youtube.com/@creator',
+        'https://www.youtube.com/playlist?list=PLabc',
+      ]) {
+        final state = YoutubeNavigationState()
+          ..observeUrl(Uri.parse('https://www.youtube.com/'))
+          ..observeUrl(Uri.parse('https://www.youtube.com/watch?v=before'))
+          ..observeUrl(Uri.parse(url))
+          ..updateCanGoBack(true);
+
+        expect(state.shouldShowBackButton, isTrue, reason: url);
+        expect(state.shouldShowHomeButton, isTrue, reason: url);
+      }
+    });
   });
 }
