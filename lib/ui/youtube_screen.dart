@@ -329,6 +329,7 @@ class _YoutubeScreenState extends State<YoutubeScreen>
                 pullToRefreshController: _pullToRefreshController,
                 initialSettings: InAppWebViewSettings(
                   javaScriptEnabled: true,
+                  transparentBackground: true,
                   domStorageEnabled: true,
                   databaseEnabled: true,
                   mediaPlaybackRequiresUserGesture: false,
